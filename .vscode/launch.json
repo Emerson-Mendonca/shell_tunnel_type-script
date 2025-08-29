@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Executar gateway",
+      "skipFiles": ["<node_internals>/**"],
+      "runtimeArgs": ["-r", "ts-node/register"],
+      "args": ["${workspaceFolder}/gateway/src/index.ts"],
+      "cwd": "${workspaceFolder}/gateway",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "internalConsole",
+      "outFiles": []
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Executar agent",
+      "skipFiles": ["<node_internals>/**"],
+      "runtimeArgs": ["-r", "ts-node/register"],
+      "args": ["${workspaceFolder}/agent/src/index.ts"],
+      "cwd": "${workspaceFolder}/agent",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "internalConsole",
+      "outFiles": []
+    }
+  ]
+}

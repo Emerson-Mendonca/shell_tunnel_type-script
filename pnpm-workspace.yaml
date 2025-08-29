@@ -1,0 +1,9 @@
+packages:
+  - agent
+  - gateway
+  - "packages/*"
+  
+onlyBuiltDependencies:
+  - '@prisma/client'
+  - '@prisma/engines'
+  - prisma

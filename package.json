@@ -1,0 +1,11 @@
+{
+  "name": "tunnel-monorepo",
+  "private": true,
+  "workspaces": [
+    "agent",
+    "gateway"
+  ],
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
