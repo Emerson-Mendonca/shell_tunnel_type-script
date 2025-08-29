@@ -1,6 +1,9 @@
+// gateway/src/index.ts
+
 import { WebSocketServer, WebSocket } from "ws";
 import { v4 as uuid } from "uuid";
 import { PrismaClient } from "@prisma/client";
+import { startTcpProxy } from "./proxy";
 
 const prisma = new PrismaClient();
 
@@ -30,6 +33,9 @@ wss.on("connection", async (ws) => {
   devices.set(dbDevice.sshid, device);
 
   console.log(`Device connected: ${dbDevice.sshid}`);
+
+  // Inicia TCP Proxy para este device
+  startTcpProxy(ws, dbDevice.sshid);
 
   ws.on("message", async (msg) => {
     console.log(`Received from ${dbDevice.sshid}: ${msg}`);
